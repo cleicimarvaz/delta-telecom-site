@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Delta Telecom - A sua melhor conexão de internet fibra óptica em Aimorés e região. Planos de alta velocidade, estabilidade e suporte 24h.">
+    
+    <title>Delta Telecom - Fibra Óptica</title>
+
+    <link rel="icon" href="imagens/logo-ofc.png" type="image/png">
+
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="imagens/logo-ofc.png" alt="Logotipo da Delta Telecom" class="logo-img">
+                <span>Delta Telecom</span>
+            </a>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="index.html#planos">Planos</a></li>
+                    <li><a href="index.html#vantagens">Vantagens</a></li>
+                    <li><a href="index.html#cobertura">Cobertura</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            <a href="https://gerencia.webdelta.com.br/central_assinante_web/login" class="btn-primary header-btn">Área do Cliente</a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu" aria-expanded="false">
+                &#9776;
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>A fibra que o acompanha com velocidade e estabilidade.</h1>
+                    <p class="subtitle">Chega de sofrer com internet lenta. Tenha a melhor conexão para trabalhar, estudar e se divertir.</p>
+                    <a href="https://wa.me/553332672227?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20planos." class="btn-whatsapp" target="_blank">
+                        <i data-lucide="whatsapp"></i>
+                        Fale com a Gente
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <img src="imagens/hero-datacenter.jpg" alt="Servidores de datacenter com cabos de fibra óptica e de rede, representando alta tecnologia e conectividade.">
+                </div>
+            </div>
+        </section>
+
+        <section id="planos" class="plans-section">
+            <div class="container">
+                <h2>Escolha a melhor forma de se conectar com a gente</h2>
+                <div class="plan-selector">
+                    <button class="selector-btn active" data-plan="com-wifi">Com Wi-Fi</button>
+                    <button class="selector-btn" data-plan="sem-wifi">Sem Wi-Fi</button>
+                </div>
+                
+                <div class="plan-carousel">
+                    <button class="carousel-btn prev-btn" aria-label="Plano anterior"><i data-lucide="chevron-left"></i></button>
+                    <div class="carousel-track-container">
+                        <div class="carousel-track">
+                            <!-- Planos COM Wi-Fi -->
+                            <div class="plan-card com-wifi animate-on-scroll" tabindex="0">
+                                <span class="plan-tag">Essencial</span>
+                                <h3>100 MEGA</h3>
+                                <p class="price">R$ 69,90<small>/mês</small></p>
+                                <ul><li>Velocidade para o dia a dia.</li><li>Wi-Fi Grátis.</li><li>Instalação Zero*.</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar</a>
+                            </div>
+                            <div class="plan-card com-wifi featured animate-on-scroll" tabindex="0">
+                                <span class="plan-tag best-seller">Mais Vendido</span>
+                                <h3>300 MEGA</h3>
+                                <p class="price">R$ 89,90<small>/mês</small></p>
+                                <ul><li>Ideal para streaming e jogos.</li><li>Wi-Fi 6 de alta performance.</li><li>Instalação Zero*.</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar agora</a>
+                            </div>
+                            <div class="plan-card com-wifi animate-on-scroll" tabindex="0">
+                                <span class="plan-tag">Advanced</span>
+                                <h3>500 MEGA</h3>
+                                <p class="price">R$ 129,90<small>/mês</small></p>
+                                <ul><li>Velocidade máxima e estabilidade.</li><li>Wi-Fi 6 + Ponto Extra.</li><li>Atendimento VIP.</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar agora</a>
+                            </div>
+                            <div class="plan-card com-wifi animate-on-scroll" tabindex="0">
+                                <span class="plan-tag">Ultra</span>
+                                <h3>1 GIGA</h3>
+                                <p class="price">R$ 169,90<small>/mês</small></p>
+                                <ul><li>Velocidade máxima e estabilidade.</li><li>Wi-Fi 6 + Ponto Extra.</li><li>Atendimento VIP.</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar</a>
+                            </div>
+                            <div class="plan-card com-wifi animate-on-scroll" tabindex="0">
+                                <span class="plan-tag">Gamer</span>
+                                <h3>700 MEGA</h3>
+                                <p class="price">R$ 149,90<small>/mês</small></p>
+                                <ul><li>Baixa latência para jogos.</li><li>Upload de alta velocidade.</li><li>IP Público (Opcional).</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar</a>
+                            </div>
+                            <div class="plan-card com-wifi animate-on-scroll" tabindex="0">
+                                <span class="plan-tag">Família</span>
+                                <h3>800 MEGA</h3>
+                                <p class="price">R$ 159,90<small>/mês</small></p>
+                                <ul><li>Vários dispositivos conectados.</li><li>Wi-Fi 6 de alta performance.</li><li>Ideal para streaming 4K.</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar agora</a>
+                            </div>
+                            <div class="plan-card com-wifi animate-on-scroll" tabindex="0">
+                                <span class="plan-tag">Business</span>
+                                <h3>900 MEGA</h3>
+                                <p class="price">R$ 189,90<small>/mês</small></p>
+                                <ul><li>Ideal para empresas.</li><li>Atendimento prioritário.</li><li>IP Fixo (Opcional).</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar agora</a>
+                            </div>
+                            <div class="plan-card com-wifi featured animate-on-scroll" tabindex="0">
+                                <span class="plan-tag best-seller">Black</span>
+                                <h3>2 GIGA</h3>
+                                <p class="price">R$ 299,90<small>/mês</small></p>
+                                <ul><li>Velocidade extrema.</li><li>Atendimento exclusivo.</li><li>2 Pontos extras Wi-Fi Mesh.</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar</a>
+                            </div>
+
+                            <!-- Planos SEM Wi-Fi (inicialmente escondidos) -->
+                            <div class="plan-card sem-wifi animate-on-scroll" tabindex="0" style="display: none;">
+                                <span class="plan-tag">Básico</span>
+                                <h3>100 MEGA</h3>
+                                <p class="price">R$ 59,90<small>/mês</small></p>
+                                <ul><li>Velocidade para o dia a dia.</li><li>Apenas ponto de rede.</li><li>Instalação Zero*.</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar</a>
+                            </div>
+                             <div class="plan-card sem-wifi featured animate-on-scroll" tabindex="0" style="display: none;">
+                                <span class="plan-tag best-seller">Mais Econômico</span>
+                                <h3>300 MEGA</h3>
+                                <p class="price">R$ 79,90<small>/mês</small></p>
+                                <ul><li>Ideal para quem já tem roteador.</li><li>Globoplay por 1 ano.</li><li>Instalação Zero*.</li></ul>
+                                 <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar agora</a>
+                            </div>
+                            <div class="plan-card sem-wifi animate-on-scroll" tabindex="0" style="display: none;">
+                                <span class="plan-tag">Avançado</span>
+                                <h3>500 MEGA</h3>
+                                <p class="price">R$ 119,90<small>/mês</small></p>
+                                <ul><li>Velocidade máxima para o seu equipamento.</li><li>Atendimento VIP.</li><li>Instalação Zero*.</li></ul>
+                                 <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar agora</a>
+                            </div>
+                            <div class="plan-card sem-wifi animate-on-scroll" tabindex="0" style="display: none;">
+                                <span class="plan-tag">Extremo</span>
+                                <h3>1 GIGA</h3>
+                                <p class="price">R$ 159,90<small>/mês</small></p>
+                                <ul><li>Velocidade máxima e estabilidade.</li><li>Atendimento VIP.</li><li>Instalação Zero*.</li></ul>
+                                 <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar</a>
+                            </div>
+                             <div class="plan-card sem-wifi animate-on-scroll" tabindex="0" style="display: none;">
+                                <span class="plan-tag">Gamer Light</span>
+                                <h3>700 MEGA</h3>
+                                <p class="price">R$ 139,90<small>/mês</small></p>
+                                <ul><li>Baixa latência para jogos.</li><li>Upload de alta velocidade.</li><li>IP Público (Opcional).</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar</a>
+                            </div>
+                            <div class="plan-card sem-wifi animate-on-scroll" tabindex="0" style="display: none;">
+                                <span class="plan-tag">Família Light</span>
+                                <h3>800 MEGA</h3>
+                                <p class="price">R$ 149,90<small>/mês</small></p>
+                                <ul><li>Vários dispositivos conectados.</li><li>Ideal para streaming 4K.</li><li>Apenas ponto de rede.</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar agora</a>
+                            </div>
+                            <div class="plan-card sem-wifi animate-on-scroll" tabindex="0" style="display: none;">
+                                <span class="plan-tag">Business Light</span>
+                                <h3>900 MEGA</h3>
+                                <p class="price">R$ 179,90<small>/mês</small></p>
+                                <ul><li>Ideal para empresas.</li><li>Atendimento prioritário.</li><li>IP Fixo (Opcional).</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar agora</a>
+                            </div>
+                            <div class="plan-card sem-wifi featured animate-on-scroll" tabindex="0" style="display: none;">
+                                <span class="plan-tag best-seller">Black Light</span>
+                                <h3>2 GIGA</h3>
+                                <p class="price">R$ 289,90<small>/mês</small></p>
+                                <ul><li>Velocidade extrema.</li><li>Atendimento exclusivo.</li><li>Apenas ponto de rede.</li></ul>
+                                <div class="plan-benefits"><div class="benefit-item"><i data-lucide="zap"></i><span>100% Fibra</span></div><div class="benefit-item"><i data-lucide="smile"></i><span>Suporte Humanizado</span></div></div>
+                                <a href="#" class="btn-primary">Assinar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-btn next-btn" aria-label="Próximo plano"><i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="vantagens" class="vantagens-section">
+             <div class="container">
+                <h2 class="vantagens-titulo-principal">Por que escolher a Delta Telecom?</h2>
+                <p class="vantagens-subtitulo">Oferecemos mais do que apenas internet. Proporcionamos uma experiência de conexão completa para si e para a sua família.</p>
+                <div class="vantagens-grid">
+                    <div class="vantagem-card animate-on-scroll">
+                        <div class="vantagem-icone"><i data-lucide="zap"></i></div>
+                        <h3 class="vantagem-titulo">100% Fibra</h3>
+                        <p class="vantagem-descricao">Sinal de alta qualidade direto na sua casa, sem interferências.</p>
+                    </div>
+                    <div class="vantagem-card animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="vantagem-icone"><i data-lucide="smile"></i></div>
+                        <h3 class="vantagem-titulo">Suporte Humanizado</h3>
+                        <p class="vantagem-descricao">Fale com pessoas de verdade, prontas para resolver o seu problema de forma ágil e atenciosa.</p>
+                    </div>
+                    <div class="vantagem-card animate-on-scroll" style="transition-delay: 200ms;">
+                        <div class="vantagem-icone"><i data-lucide="router"></i></div>
+                        <h3 class="vantagem-titulo">Wi-Fi Grátis</h3>
+                        <p class="vantagem-descricao">Modem Wi-Fi de alta performance incluso em todos os planos.</p>
+                    </div>
+                    <div class="vantagem-card animate-on-scroll" style="transition-delay: 300ms;">
+                        <div class="vantagem-icone"><i data-lucide="wrench"></i></div>
+                        <h3 class="vantagem-titulo">Instalação Rápida</h3>
+                        <p class="vantagem-descricao">Agende e tenha a sua internet instalada por técnicos especializados.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cobertura" class="cobertura-section">
+            <div class="container">
+                <h2 class="cobertura-titulo">Consulte a Cobertura na sua Região</h2>
+                <p class="cobertura-cities">Atendemos com orgulho as cidades de Aimorés, Baixo Guandu, Itueta e região.</p>
+                <p class="cobertura-subtitulo">Para confirmar a viabilidade no seu endereço exato, fale com a nossa equipa.</p>
+                <a href="https://wa.me/553332672227?text=Gostaria%20de%20verificar%20se%20no%20meu%20endere%C3%A7o%20possui%20viabilidade%20para%20contratar%20a%20Delta%20Telecom" class="btn-whatsapp" target="_blank">
+                    <i data-lucide="whatsapp"></i>
+                    Verificar Viabilidade
+                </a>
+            </div>
+        </section>
+
+        <section id="faq" class="faq-section">
+             <div class="container">
+                <h2 class="faq-titulo-principal">Perguntas Frequentes</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Qual a diferença entre Fibra Óptica e outras tecnologias?</span>
+                            <i data-lucide="chevron-down" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>A fibra óptica oferece velocidades muito mais altas, maior estabilidade de sinal e menor latência em comparação com tecnologias como cabo coaxial ou rádio. Isso significa downloads mais rápidos, streaming sem travamentos e uma melhor experiência em jogos online.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Preciso de comprar algum equipamento?</span>
+                            <i data-lucide="chevron-down" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Não. Todos os nossos planos incluem o modem Wi-Fi em regime de comodato, sem custo adicional. A nossa equipa técnica realiza a instalação e deixa tudo a funcionar para si.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Como funciona o suporte técnico?</span>
+                            <i data-lucide="chevron-down" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>O nosso suporte técnico está disponível 24 horas por dia, 7 dias por semana, através de telefone e WhatsApp. Temos uma equipa pronta para resolver qualquer questão de forma rápida e eficiente.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Existe alguma fidelidade nos planos?</span>
+                            <i data-lucide="chevron-down" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Sim, os nossos planos possuem um contrato de fidelidade de 12 meses. Isso permite-nos oferecer a instalação gratuita e os melhores preços do mercado. Consulte os termos do contrato for mais detalhes.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Posso alterar o meu plano depois de contratar?</span>
+                            <i data-lucide="chevron-down" class="faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Com certeza! Pode solicitar o upgrade do seu plano a qualquer momento para ter ainda mais velocidade. Basta entrar em contacto com a nossa central de atendimento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="apps-section">
+            <div class="container">
+                <div class="apps-content">
+                    <h2>Leve a Delta Telecom consigo</h2>
+                    <p>Faça o download da nossa aplicação e gira a sua conta, pague faturas e obtenha suporte na palma da sua mão.</p>
+                    <div class="app-buttons">
+                        <a href="#" class="app-button" target="_blank"><img src="imagens/google-play-badge.png" alt="Disponível no Google Play"></a>
+                        <a href="#" class="app-button" target="_blank"><img src="imagens/app-store-badge.png" alt="Baixar na App Store"></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contato" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3 class="footer-brand">Delta Telecom</h3>
+                    <p class="footer-tagline">A sua melhor conexão com o mundo.</p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Fale Conosco</h4>
+                    <ul class="footer-contact-list">
+                        <li><span class="contact-label">Telefone:</span> (33) 3267-2227</li>
+                        <li><span class="contact-label">Email:</span> contato@webdelta.com.br</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Siga-nos</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/delta2telecom/?locale=pt_BR" aria-label="Facebook" target="_blank"><i data-lucide="facebook"></i></a>
+                        <a href="https://www.instagram.com/deltatelecomaimores/" aria-label="Instagram" target="_blank"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 Delta Telecom. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="floating-hub" class="floating-hub">
+        <div class="hub-menu">
+            <a href="https://gerencia.webdelta.com.br/central_assinante_web/login" class="hub-item" aria-label="2ª Via de Boleto" target="_blank">
+                <i data-lucide="ticket"></i>
+            </a>
+            <a href="https://www.speedtest.net/" class="hub-item" aria-label="Teste de Velocidade" target="_blank">
+                <i data-lucide="gauge-circle"></i>
+            </a>
+            <a href="https://wa.me/553332672227?text=Olá!%20Preciso%20de%20ajuda." class="hub-item" aria-label="Fale no WhatsApp" target="_blank">
+                <i data-lucide="message-circle"></i>
+            </a>
+            <button id="back-to-top-hub-btn" class="hub-item" aria-label="Voltar ao topo">
+                <i data-lucide="arrow-up"></i>
+            </button>
+        </div>
+        <button id="hub-toggle" class="hub-toggle" aria-label="Abrir menu de ferramentas" aria-expanded="false">
+            <i data-lucide="menu" class="icon-open"></i>
+            <i data-lucide="x" class="icon-close"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>
