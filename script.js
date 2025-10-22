@@ -20,9 +20,11 @@ function setupMobileMenu() {
 function setupHeroAnimation() {
     const heroSection = document.getElementById('hero');
     if (heroSection) {
+        // Garante que a opacidade inicial seja 0 antes de aplicar a transição
+        //heroSection.style.opacity = '0'; // Removido pois já está no CSS
         setTimeout(() => {
             heroSection.style.opacity = '1';
-        }, 100);
+        }, 100); // Pequeno atraso para garantir que a transição ocorra
     }
 }
 
@@ -34,8 +36,10 @@ function setupFaqAccordion() {
     if (faqQuestions.length > 0) {
         faqQuestions.forEach(question => {
             question.addEventListener('click', () => {
-                const parentItem = question.parentElement;
-                parentItem.classList.toggle('active');
+                const parentItem = question.closest('.faq-item'); // Mais robusto que parentElement
+                if (parentItem) {
+                    parentItem.classList.toggle('active');
+                }
             });
         });
     }
@@ -55,7 +59,7 @@ function setupScrollAnimations() {
                 }
             });
         }, {
-            threshold: 0.15
+            threshold: 0.15 // Inicia a animação quando 15% do elemento está visível
         });
 
         animatedElements.forEach(el => {
@@ -84,18 +88,21 @@ function setupFloatingHub() {
     const backToTopBtn = document.getElementById('back-to-top-hub-btn');
 
     if (hubContainer && hubToggle) {
+        // Abre e fecha o menu do hub
         hubToggle.addEventListener('click', () => {
             hubContainer.classList.toggle('active');
             const isExpanded = hubContainer.classList.contains('active');
             hubToggle.setAttribute('aria-expanded', isExpanded);
         });
         
+        // Funcionalidade de voltar ao topo
         if (backToTopBtn) {
             backToTopBtn.addEventListener('click', () => {
                 window.scrollTo({
                     top: 0,
-                    behavior: 'smooth'
+                    behavior: 'smooth' // Rolagem suave
                 });
+                // Fecha o menu após o clique
                 hubContainer.classList.remove('active');
                 hubToggle.setAttribute('aria-expanded', 'false');
             });
@@ -104,95 +111,146 @@ function setupFloatingHub() {
 }
 
 /**
- * Função para configurar o seletor e o carrossel de planos. (ATUALIZADA)
+ * Função para configurar o seletor e o carrossel de planos responsivo com swipe.
  */
 function setupPlanCarousel() {
     const planCarousel = document.querySelector('.plan-carousel');
-    if (!planCarousel) return;
+    if (!planCarousel) return; // Sai se o carrossel não existir
 
+    const trackContainer = planCarousel.querySelector('.carousel-track-container');
     const track = planCarousel.querySelector('.carousel-track');
     const prevButton = planCarousel.querySelector('.prev-btn');
     const nextButton = planCarousel.querySelector('.next-btn');
     const selectorButtons = document.querySelectorAll('.selector-btn');
 
-    let currentIndex = 0;
-    const itemsPerView = 4; // Quantos itens são visíveis de uma vez
-    let totalVisibleItems = 0;
+    let currentPlanType = 'com-wifi'; // Guarda o tipo de plano ativo
 
-    function updateCarousel() {
-        const visibleCards = Array.from(track.children).filter(card => card.style.display !== 'none');
-        totalVisibleItems = visibleCards.length;
+    // --- Lógica de Swipe (Toque e Rato) ---
+    let isDragging = false, startX, currentScrollLeft;
 
-        if (totalVisibleItems === 0) return;
+    const dragStart = (e) => {
+        isDragging = true;
+        trackContainer.classList.add('grabbing'); // Feedback visual
+        startX = e.type.includes('mouse') ? e.pageX : e.touches[0].pageX;
+        currentScrollLeft = trackContainer.scrollLeft;
+        // Previne seleção de texto durante o arraste
+        e.preventDefault(); 
+    };
 
-        const cardWidth = visibleCards[0].offsetWidth;
-        const margin = parseInt(window.getComputedStyle(visibleCards[0]).marginRight) * 2;
-        const moveDistance = cardWidth + margin; // Distância de um cartão
+    const dragging = (e) => {
+        if (!isDragging) return;
+        const x = e.type.includes('mouse') ? e.pageX : e.touches[0].pageX;
+        const walk = (x - startX) * 1.5; // Ajuste a sensibilidade se necessário
+        trackContainer.scrollLeft = currentScrollLeft - walk;
+    };
 
-        if (currentIndex > totalVisibleItems - itemsPerView) {
-            currentIndex = totalVisibleItems - itemsPerView;
-        }
-        if (currentIndex < 0) {
-            currentIndex = 0;
-        }
+    const dragStop = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        trackContainer.classList.remove('grabbing');
+        updateButtonState(); // Atualiza os botões após o arraste
+    };
 
-        track.style.transform = `translateX(-${currentIndex * moveDistance}px)`;
+    // Adiciona os eventos de swipe/drag ao container do track
+    trackContainer.addEventListener('mousedown', dragStart);
+    trackContainer.addEventListener('touchstart', dragStart, { passive: true }); // passive:true para melhor performance no mobile
+
+    trackContainer.addEventListener('mousemove', dragging);
+    trackContainer.addEventListener('touchmove', dragging, { passive: true });
+
+    // Adiciona eventos de parada ao document para capturar mesmo se o cursor sair do track
+    document.addEventListener('mouseup', dragStop);
+    document.addEventListener('touchend', dragStop);
+    trackContainer.addEventListener('mouseleave', dragStop);
+
+
+    // Função para atualizar o estado (ativado/desativado) dos botões de seta
+    function updateButtonState() {
+        // Pequeno atraso para garantir que o scrollLeft foi atualizado após swipe
+        setTimeout(() => {
+            const scrollLeft = trackContainer.scrollLeft;
+            const maxScrollLeft = trackContainer.scrollWidth - trackContainer.clientWidth;
+            
+            prevButton.disabled = scrollLeft <= 0;
+            // Considera uma pequena tolerância para o fim do scroll
+            nextButton.disabled = scrollLeft >= maxScrollLeft - 1; 
+        }, 100);
+    }
+    
+    // Função para mover o carrossel usando as setas
+    function moveCarousel(direction) {
+        const visibleCards = getVisibleCards();
+        if (visibleCards.length === 0) return; // Não faz nada se não houver cartões visíveis
         
-        prevButton.disabled = currentIndex === 0;
-        nextButton.disabled = currentIndex >= totalVisibleItems - itemsPerView;
+        // Calcula a largura de um cartão visível + margem
+        const cardStyle = window.getComputedStyle(visibleCards[0]);
+        const cardWidth = visibleCards[0].offsetWidth;
+        const cardMargin = parseFloat(cardStyle.marginLeft) + parseFloat(cardStyle.marginRight);
+        const scrollAmount = (cardWidth + cardMargin) * direction; // Move um cartão de cada vez
+
+        trackContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        
+        // Atualiza o estado dos botões após a animação de scroll
+        // O evento 'scrollend' seria ideal, mas não é universalmente suportado
+        // Usamos um timeout como fallback
+        setTimeout(updateButtonState, 550); // Tempo ligeiramente maior que a transição CSS
+    }
+    
+    // Adiciona eventos de clique aos botões de seta
+    nextButton.addEventListener('click', () => moveCarousel(1));
+    prevButton.addEventListener('click', () => moveCarousel(-1));
+
+    // Função auxiliar para obter os cartões atualmente visíveis
+    function getVisibleCards() {
+        return Array.from(track.querySelectorAll(`.plan-card.${currentPlanType}`));
     }
 
+    // Função para mostrar/esconder planos baseado no tipo selecionado
     function showPlans(planType) {
+        currentPlanType = planType; // Atualiza o tipo de plano ativo
         const allCards = track.querySelectorAll('.plan-card');
         
         allCards.forEach(card => {
-            if (card.classList.contains(planType)) {
-                card.style.display = 'flex';
-            } else {
-                card.style.display = 'none';
-            }
+            // Usa 'flex' pois era o display original dos cartões
+            card.style.display = card.classList.contains(planType) ? 'flex' : 'none';
         });
         
-        currentIndex = 0; // Reseta o carrossel ao trocar de tipo
-        updateCarousel();
+        // Reseta a posição do scroll para o início
+        trackContainer.scrollTo({ left: 0, behavior: 'instant' }); 
+        
+        // Atualiza o estado dos botões imediatamente
+        updateButtonState();
     }
 
-    nextButton.addEventListener('click', () => {
-        if (currentIndex < totalVisibleItems - itemsPerView) {
-            currentIndex++;
-            updateCarousel();
-        }
-    });
-
-    prevButton.addEventListener('click', () => {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateCarousel();
-        }
-    });
-
+    // Adiciona eventos de clique aos botões seletores (Com/Sem Wi-Fi)
     selectorButtons.forEach(button => {
         button.addEventListener('click', () => {
+            // Atualiza a aparência dos botões seletores
             selectorButtons.forEach(btn => btn.classList.remove('active'));
             button.classList.add('active');
+            
+            // Mostra os planos correspondentes
             const planTypeToShow = button.dataset.plan;
             showPlans(planTypeToShow);
         });
     });
 
-    // Inicialização
-    showPlans('com-wifi');
+    // Inicialização: Mostra os planos 'com-wifi' por defeito
+    showPlans('com-wifi'); 
+    
+    // Adiciona um ouvinte para reajustar o carrossel se a janela for redimensionada
     window.addEventListener('resize', () => {
-        const oldTransition = track.style.transition;
-        track.style.transition = 'none';
-        updateCarousel();
-        track.offsetHeight; 
-        track.style.transition = oldTransition;
+        // Simplesmente re-mostra os planos atuais para recalcular
+        showPlans(currentPlanType);
     });
+
+    // Adiciona um ouvinte de scroll no container para atualizar os botões durante o swipe
+    trackContainer.addEventListener('scroll', updateButtonState);
 }
 
 
-// Evento que dispara todas as funções quando o DOM está pronto.
+// --- Evento Principal ---
+// Dispara todas as funções de configuração quando o DOM (estrutura HTML) está pronto.
 document.addEventListener('DOMContentLoaded', () => {
     setupMobileMenu();
     setupHeroAnimation();
@@ -200,6 +258,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setupScrollAnimations();
     setupPlanCardFocus();
     setupFloatingHub();
-    setupPlanCarousel(); // Substitui a função antiga do seletor
+    setupPlanCarousel(); // Função que agora inclui o seletor e o carrossel
 });
 
